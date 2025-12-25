@@ -1,0 +1,90 @@
+{
+  "name": "Pirarucu Minecraft Server Setup",
+  "version": "1.0.0",
+  "description": "Configuração automatizada para o servidor Minecraft Pirarucu",
+  "requirements": {
+    "java": "21",
+    "maven": "3.8+",
+    "git": "2.0+"
+  },
+  "setup": {
+    "steps": [
+      {
+        "step": 1,
+        "name": "Clonar o repositório",
+        "commands": [
+          "git clone <URL_DO_SEU_REPOSITORIO> pirarucu",
+          "cd pirarucu"
+        ],
+        "description": "Clone o repositório do GitHub"
+      },
+      {
+        "step": 2,
+        "name": "Compilar o plugin",
+        "commands": [
+          "cd pirarucu-plugin",
+          "mvn clean package",
+          "cd .."
+        ],
+        "description": "Compila o plugin usando Maven"
+      },
+      {
+        "step": 3,
+        "name": "Copiar plugin para o servidor",
+        "windows": [
+          "copy pirarucu-plugin\\target\\pirarucu-plugin-1.0.0.jar pirarucu-server\\plugins\\"
+        ],
+        "linux": [
+          "cp pirarucu-plugin/target/pirarucu-plugin-1.0.0.jar pirarucu-server/plugins/"
+        ],
+        "description": "Copia o plugin compilado para a pasta plugins do servidor"
+      },
+      {
+        "step": 4,
+        "name": "Aceitar EULA",
+        "description": "Edite o arquivo pirarucu-server/eula.txt e mude 'eula=false' para 'eula=true'"
+      },
+      {
+        "step": 5,
+        "name": "Iniciar o servidor",
+        "windows": [
+          "cd pirarucu-server",
+          "start.bat"
+        ],
+        "linux": [
+          "cd pirarucu-server",
+          "./start.sh"
+        ],
+        "description": "Inicia o servidor Minecraft"
+      }
+    ]
+  },
+  "scripts": {
+    "build-plugin": {
+      "description": "Compila o plugin",
+      "windows": "cd pirarucu-plugin && mvn clean package",
+      "linux": "cd pirarucu-plugin && mvn clean package"
+    },
+    "deploy-plugin": {
+      "description": "Compila e copia o plugin para o servidor",
+      "windows": "cd pirarucu-plugin && mvn clean package && copy target\\pirarucu-plugin-1.0.0.jar ..\\pirarucu-server\\plugins\\",
+      "linux": "cd pirarucu-plugin && mvn clean package && cp target/pirarucu-plugin-1.0.0.jar ../pirarucu-server/plugins/"
+    },
+    "start-server": {
+      "description": "Inicia o servidor",
+      "windows": "cd pirarucu-server && start.bat",
+      "linux": "cd pirarucu-server && ./start.sh"
+    }
+  },
+  "directories": {
+    "plugin": "pirarucu-plugin",
+    "server": "pirarucu-server",
+    "server_plugins": "pirarucu-server/plugins"
+  },
+  "notes": [
+    "Certifique-se de ter o Java 21 instalado",
+    "Certifique-se de ter o Maven instalado",
+    "Aceite o EULA antes de iniciar o servidor",
+    "A primeira inicialização do servidor pode demorar alguns minutos"
+  ]
+}

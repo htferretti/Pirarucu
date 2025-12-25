@@ -1,0 +1,13 @@
+{
+  "name": "pirarucu-project",
+  "version": "1.0.0",
+  "description": "Servidor Minecraft Pirarucu com plugin personalizado",
+  "scripts": {
+    "build": "cd pirarucu-plugin && mvn clean package",
+    "deploy": "cd pirarucu-plugin && mvn clean package && cp target/pirarucu-plugin-1.0.0.jar ../pirarucu-server/plugins/",
+    "start": "cd pirarucu-server && ./start.sh"
+  },
+  "keywords": ["minecraft", "paper", "plugin", "server"],
+  "author": "Henrique",
+  "license": "PRIVATE"
+}

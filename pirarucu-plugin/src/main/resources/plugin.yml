@@ -1,0 +1,21 @@
+name: PirarucuPlugin
+version: ${project.version}
+main: com.pirarucu.plugin.PirarucuPlugin
+api-version: '1.21'
+author: Henrique
+description: Plugin personalizado para servidor Pirarucu
+
+commands:
+  pirarucu:
+    description: Comando principal do plugin Pirarucu
+    usage: /<command>
+    permission: pirarucu.use
+    permission-message: Você não tem permissão para usar este comando!
+
+permissions:
+  pirarucu.use:
+    description: Permite usar o comando principal do plugin
+    default: true
+  pirarucu.admin:
+    description: Permissões administrativas do plugin
+    default: op

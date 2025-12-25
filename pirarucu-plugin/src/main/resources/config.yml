@@ -1,0 +1,11 @@
+# Configuração do Plugin Pirarucu
+
+# Mensagens personalizadas
+mensagens:
+  boas-vindas: "Bem-vindo ao servidor Pirarucu!"
+  despedida: "Até logo!"
+
+# Configurações gerais
+configuracoes:
+  modo-debug: false
+  idioma: pt-BR

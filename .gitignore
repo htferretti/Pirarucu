@@ -1,0 +1,96 @@
+# ===================================
+# PROJETO PIRARUCU - GITIGNORE
+# ===================================
+
+# ===== SERVIDOR MINECRAFT =====
+pirarucu-server/logs/
+pirarucu-server/cache/
+pirarucu-server/world/
+pirarucu-server/world_nether/
+pirarucu-server/world_the_end/
+pirarucu-server/libraries/
+pirarucu-server/versions/
+pirarucu-server/*.jar
+pirarucu-server/plugins/*.jar
+!pirarucu-server/plugins/.gitkeep
+pirarucu-server/crash-reports/
+pirarucu-server/timings/
+pirarucu-server/usercache.json
+pirarucu-server/ops.json
+pirarucu-server/whitelist.json
+pirarucu-server/banned-players.json
+pirarucu-server/banned-ips.json
+pirarucu-server/bukkit.yml
+pirarucu-server/spigot.yml
+pirarucu-server/paper.yml
+pirarucu-server/commands.yml
+pirarucu-server/permissions.yml
+
+# Manter arquivos de configuração importantes
+!pirarucu-server/server.properties
+!pirarucu-server/eula.txt
+!pirarucu-server/start.bat
+
+# ===== PLUGIN MAVEN =====
+pirarucu-plugin/target/
+pirarucu-plugin/*.jar
+!pirarucu-plugin/*-sources.jar
+!pirarucu-plugin/*-javadoc.jar
+pirarucu-plugin/dependency-reduced-pom.xml
+pirarucu-plugin/pom.xml.tag
+pirarucu-plugin/pom.xml.releaseBackup
+pirarucu-plugin/pom.xml.versionsBackup
+pirarucu-plugin/pom.xml.next
+pirarucu-plugin/release.properties
+pirarucu-plugin/buildNumber.properties
+pirarucu-plugin/.mvn/timing.properties
+pirarucu-plugin/.mvn/wrapper/maven-wrapper.jar
+
+# ===== IDEs =====
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+.metadata/
+.recommenders/
+bin/
+tmp/
+*.tmp
+*.bak
+*.class
+
+# ===== SISTEMA OPERACIONAL =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ===== LOGS =====
+*.log
+*.log.*
+logs/
+
+# ===== NODE (caso adicione scripts) =====
+node_modules/
+package-lock.json
+yarn.lock
+
+# ===== JAVA =====
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
